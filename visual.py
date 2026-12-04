@@ -57,10 +57,11 @@ class Visual:
         fundo.fill(FUNDO)
         fundo.blit(self.miniaturas["X"], (44, 52))
         fundo.blit(self.miniaturas["O"], (93, 52))
-        escrever(fundo, "2 JOGADORES", self.pequena, (154, 64))
+        escrever(fundo, "X VOCÊ  ·  O COMPUTADOR", self.pequena, (154, 64))
         escrever(fundo, "Jogo da", self.titulo, (42, 108))
         escrever(fundo, "velha.", self.titulo, (42, 177))
-        escrever(fundo, "Alinhe três peças para vencer.", self.texto, (45, 276))
+        escrever(fundo, "1 Fácil   ·   2 Difícil", self.texto, (45, 262))
+        escrever(fundo, "U Desfazer rodada", self.texto, (45, 290))
         pygame.draw.line(fundo, LINHA, (44, 329), (318, 329))
 
         pygame.draw.rect(fundo, TINTA, GRADE.move(5, 6), border_radius=18)
@@ -85,6 +86,7 @@ class Visual:
 
         pygame.draw.rect(self.janela, cor, (44, 363, 8, 29), border_radius=4)
         escrever(self.janela, frase, self.aviso, (65, 353))
+        escrever(self.janela, f"Nível: {partida.estrategia.nome}", self.texto, (65, 398))
 
     def desenhar_botao(self, mouse):
         cor = TINTA

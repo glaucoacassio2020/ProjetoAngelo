@@ -1,6 +1,6 @@
 # Jogo da velha
 
-Jogo para duas pessoas no mesmo computador, feito em Python com Pygame. X começa. Clique em uma casa livre para jogar. Vence quem alinhar três peças na horizontal, na vertical ou na diagonal.
+Jogo de uma pessoa contra o computador, feito em Python com Pygame. Você joga com X e começa. O computador joga com O. Clique em uma casa livre para jogar. Vence quem alinhar três peças na horizontal, na vertical ou na diagonal.
 
 ## Como abrir
 
@@ -24,27 +24,18 @@ py -3.12 -m venv .venv
 
 Para jogar novamente, clique em **Nova partida** ou pressione **R**. Nas próximas vezes, basta repetir o último comando para abrir o jogo.
 
-## Onde está o padrão GRASP Controller?
+## Controles
 
-| Arquivo | Responsabilidade |
-| --- | --- |
-| `main.py` | Inicializa o Pygame, cria o controlador e abre a tela. |
-| `tela.py` | A classe `TelaPygame` desenha a interface e converte o clique em uma linha e uma coluna. |
-| `controlador.py` | A classe `ControladorJogo` recebe os pedidos de jogar e reiniciar. Ela encaminha a jogada à partida ou cria uma nova partida. |
-| `partida.py` | A classe `Partida` guarda o tabuleiro e o jogador da vez. Ela valida a jogada e verifica se alguém venceu ou se deu velha. |
+- **1** ativa o nível fácil. **2** ativa o difícil. A troca vale para a próxima jogada do computador.
+- **U** desfaz a última rodada. Se o computador respondeu, volta uma jogada de O e uma de X. Se X encerrou a partida antes da resposta, volta só a jogada de X.
+- **R** ou **Nova partida** limpa o tabuleiro e o histórico de jogadas.
 
-**Fala para a apresentação**
+## Roteiro da apresentação
 
-> “Usei o padrão GRASP Controller. Quando clico na casa do meio, a tela chama `controlador.jogar(1, 1)`. O controlador entrega o pedido à partida, que verifica se a casa está livre, marca a peça e confere o resultado. Se eu clicar em Nova partida, o mesmo controlador cria uma partida vazia. Desse jeito, consigo testar as regras sem abrir a janela do Pygame.”
-
-**Uma demonstração em cinco cliques**
-
-1. X joga no canto superior esquerdo.
-2. O joga no canto superior direito.
-3. X joga no centro.
-4. O joga no meio da coluna da esquerda.
-5. X joga no canto inferior direito e ganha na diagonal.
-
-Clique em uma casa vazia depois da vitória para mostrar que a partida terminou. Pressione **R** e mostre o tabuleiro vazio com X na vez.
+1. **Apresente a ideia.** Abra o jogo com `main.py`. Você joga com X e o computador responde com O.
+2. **Mostre uma ação.** No nível fácil, clique no centro. Em `tela.py`, mostre como a tela encontra as coordenadas e pede duas jogadas, uma para X e outra para O.
+3. **Mostre Strategy.** Em `estrategias.py`, os dois níveis oferecem `escolher_jogada(tabuleiro)`. O fácil sorteia uma casa livre. O difícil procura primeiro uma vitória de O, depois um bloqueio de X e, se nenhuma dessas jogadas existir, sorteia. Pressione **2** durante a partida e mostre que o próximo turno de O consulta o nível difícil.
+4. **Mostre Command.** Em `comandos.py`, cada `JogarComando` guarda a partida, a linha e a coluna. `executar()` marca a casa por meio de `Partida.jogar()`. A tela guarda somente comandos que deram certo. Ao apertar **U**, ela retira os últimos comandos do histórico e chama `desfazer()` em ordem inversa. Cada comando limpa a casa que marcou e devolve a vez a quem ocupava aquela casa. O mesmo caminho reabre uma partida encerrada.
+5. **Feche a demonstração.** Pressione **R** para voltar ao tabuleiro vazio. Mostre que o nível escolhido aparece na tela e continua selecionado na nova partida.
 
 Os ícones de X, O, reinício e janela ficam em `assets/`. As licenças das fontes Young Serif e DM Sans estão em `assets/licencas/`.

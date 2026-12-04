@@ -1,13 +1,13 @@
 import pygame
 
-from controlador import ControladorJogo
+from partida import Partida
 from tela import TelaPygame
 
 
 def main():
     pygame.init()
-    controlador = ControladorJogo()
-    tela = TelaPygame(controlador)
+    partida = Partida()
+    tela = TelaPygame(partida)
     tela.executar()
     pygame.quit()
 

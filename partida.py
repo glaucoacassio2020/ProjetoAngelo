@@ -1,19 +1,13 @@
-# As oito maneiras de fazer três em linha. Cada casa é (linha, coluna).
-TRINCA = (
-    ((0, 0), (0, 1), (0, 2)),
-    ((1, 0), (1, 1), (1, 2)),
-    ((2, 0), (2, 1), (2, 2)),
-    ((0, 0), (1, 0), (2, 0)),
-    ((0, 1), (1, 1), (2, 1)),
-    ((0, 2), (1, 2), (2, 2)),
-    ((0, 0), (1, 1), (2, 2)),
-    ((0, 2), (1, 1), (2, 0)),
-)
+from estrategias import NivelFacil, TRINCA
 
 
 class Partida:
     def __init__(self):
-        self.tabuleiro = [[""] * 3 for x_ in range(3)]
+        self.estrategia = NivelFacil()
+        self.reiniciar()
+
+    def reiniciar(self):
+        self.tabuleiro = [[""] * 3 for _ in range(3)]
         self.vez = "X"
         self.encerrada = False
         self.trinca = ()
@@ -21,35 +15,41 @@ class Partida:
 
     def jogar(self, linha, coluna):
         if not (0 <= linha < 3 and 0 <= coluna < 3):
-            return
+            return False
 
-        # Se acabou o jogo ou nao tem nenhum espaco vazio, o jogo terminou...
+        # Ignora a jogada se a partida acabou ou se a casa já está ocupada.
         if self.encerrada or self.tabuleiro[linha][coluna] != "":
-            return
+            return False
 
         self.tabuleiro[linha][coluna] = self.vez
         self.jogadas += 1
 
-        # Conta as peças do jogador em cada linha, coluna ou diagonal.
         for trio in TRINCA:
-            pontos = 0
+            pecas = 0
+            for linha_trio, coluna_trio in trio:
+                if self.tabuleiro[linha_trio][coluna_trio] == self.vez:
+                    pecas += 1
 
-            for lin, col in trio:
-                if self.tabuleiro[lin][col] == self.vez:
-                    pontos += 1
-
-            if pontos == 3:
+            if pecas == 3:
                 self.trinca = trio
                 self.encerrada = True
-                return
+                return True
 
         # Se ninguém venceu após 9 jogadas, deu empate.
         if self.jogadas == 9:
             self.encerrada = True
-            return
+            return True
 
         # A partida continua. Passa a vez para o outro jogador.
         if self.vez == "X":
             self.vez = "O"
         else:
             self.vez = "X"
+        return True
+
+    def desfazer_jogada(self, linha, coluna):
+        self.vez = self.tabuleiro[linha][coluna]
+        self.tabuleiro[linha][coluna] = ""
+        self.jogadas -= 1
+        self.trinca = ()
+        self.encerrada = False
