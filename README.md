@@ -38,4 +38,23 @@ Para jogar novamente, clique em **Nova partida** ou pressione **R**. Nas próxim
 4. **Mostre Command.** Em `comandos.py`, cada `JogarComando` guarda a partida, a linha e a coluna. `executar()` marca a casa por meio de `Partida.jogar()`. A tela guarda somente comandos que deram certo. Ao apertar **U**, ela retira os últimos comandos do histórico e chama `desfazer()` em ordem inversa. Cada comando limpa a casa que marcou e devolve a vez a quem ocupava aquela casa. O mesmo caminho reabre uma partida encerrada.
 5. **Feche a demonstração.** Pressione **R** para voltar ao tabuleiro vazio. Mostre que o nível escolhido aparece na tela e continua selecionado na nova partida.
 
+## Material da apresentação
+
+- [PowerPoint](apresentacao/JogoVelhaApresentacao.pptx)
+- Jogo em execução no [nível fácil](apresentacao/prints/jogo-facil.png), no [nível difícil](apresentacao/prints/jogo-dificil.png) e [após desfazer a última rodada](apresentacao/prints/jogo-apos-desfazer.png).
+- Trechos de código de [Strategy](apresentacao/prints/estrategias.png), [Command](apresentacao/prints/comandos.png) e [histórico de jogadas](apresentacao/prints/tela.png).
+
+```mermaid
+flowchart LR
+    X["Clique de X"] --> CX["Command de X"]
+    CX --> P["Partida valida e marca X"]
+    P -->|Se o jogo continuar| S["Strategy escolhe a casa de O"]
+    S --> CO["Command de O"]
+    CO --> O["Partida valida e marca O"]
+    CX -->|Jogada aceita| H["Histórico"]
+    CO -->|Jogada aceita| H
+    U["Tecla U"] --> H
+    H --> D["Desfaz O e depois X, se O respondeu"]
+```
+
 Os ícones de X, O, reinício e janela ficam em `assets/`. As licenças das fontes Young Serif e DM Sans estão em `assets/licencas/`.
