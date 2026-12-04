@@ -57,4 +57,3 @@ flowchart LR
     H --> D["Desfaz O e depois X, se O respondeu"]
 ```
 
-Os ícones de X, O, reinício e janela ficam em `assets/`. As licenças das fontes Young Serif e DM Sans estão em `assets/licencas/`.
